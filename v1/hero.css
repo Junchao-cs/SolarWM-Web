@@ -1,0 +1,205 @@
+/* SolarWM 1.0's original video wall and scroll-driven wordmark. */
+.intro-scroll { height:400vh; height:400svh; position:relative; z-index:100; background:#07070a }
+.intro-screen {
+  --word-size:clamp(82px,9.2vw,158px);
+  --reveal:0;
+  --hint:1;
+  position:sticky;
+  top:0;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  padding:72px 32px 50px;
+  background:#07070a;
+  color:#fff4e8;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;
+}
+.hero-topbar {
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  padding:20px clamp(20px,3.2vw,44px);
+}
+/* Preserve contrast over the bright snow in the top-left tile. */
+.hero-topbar::before {
+  content:"";
+  position:absolute;
+  inset:0 -36% -68% 0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at top left, #07070acf, #07070a69 43%, transparent 72%);
+}
+.hero-brand-logo { height:22px; width:auto; filter:drop-shadow(0 1px 5px #0009) }
+.intro-video-wall, .intro-video-wall::after, .logo-mask-layer, .intro-hint {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.intro-video-wall { overflow:hidden; z-index:1 }
+.intro-video-wall::after {
+  content:"";
+  background:radial-gradient(ellipse at 50% 48%,#07070a91,#07070a77);
+  opacity:var(--reveal);
+}
+.intro-video-grid {
+  height:100%;
+  display:grid;
+  grid-template:repeat(4,minmax(0,1fr)) / repeat(4,minmax(0,1fr));
+  animation:open-wall 6.4s cubic-bezier(.16,.72,.18,1) 2.2s both;
+}
+.intro-video-tile { overflow:hidden; animation:show-tile .32s ease var(--delay) both }
+.intro-video-tile video { display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.003) }
+@keyframes open-wall { from { transform:scale(2) } to { transform:scale(1) } }
+@keyframes show-tile { from { opacity:0 } to { opacity:1 } }
+.logo-mask-layer {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  background:black;
+  mix-blend-mode:multiply;
+  opacity:calc(1 - var(--reveal) * .55);
+  overflow:hidden;
+}
+.is-settled .logo-mask-layer { visibility:hidden }
+.logo-mask-text, .logo-slot {
+  flex:none;
+  white-space:nowrap;
+  color:white;
+  font:700 var(--word-size)/1.06 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:0;
+  margin:0;
+  text-rendering:geometricPrecision;
+}
+.logo-mask-text {
+  position:relative;
+  font-size:calc(4 * var(--word-size));
+  transform:translate(var(--mask-x,0px),var(--mask-y,0px)) scale(var(--mask-scale,100));
+}
+.intro-hint { z-index:4; opacity:var(--hint); color:white; text-shadow:0 1px 10px #000b }
+.intro-start-cue {
+  position:absolute;
+  inset:0;
+  animation:show-tile .75s ease 2.82s both;
+}
+.intro-start-logo, .intro-start-prompt, .intro-hint i {
+  position:absolute;
+  left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+.intro-start-logo { top:50%; font-size:22px; letter-spacing:.2em }
+.intro-start-prompt { top:calc(50% + 88px); font:11px monospace; letter-spacing:.22em; color:#fffd }
+.intro-hint i {
+  top:calc(50% + 130px);
+  height:34px;
+  width:1px;
+  background:linear-gradient(#2385ff,transparent);
+  animation:hint-slide 1.7s ease-in-out infinite;
+}
+@keyframes hint-slide {
+  0%,100% { opacity:.25; transform:translate(-50%,-70%) }
+  50% { opacity:1; transform:translate(-50%,-40%) }
+}
+.instant :is(.intro-video-grid,.intro-video-tile,.intro-start-cue) { animation:none }
+
+/* Keep the title, credits and links in flow so wrapped names never cover a button. */
+.intro-content {
+  position:relative;
+  z-index:3;
+  width:min(100%,1300px);
+  text-align:center;
+  text-shadow:0 1px 12px #07070a99;
+}
+.intro-title, .intro-authors p, .intro-kicker, .intro-footnote { margin:0 }
+.intro-title { position:relative }
+.logo-slot { display:block; opacity:0; color:#fff4e8; transition:opacity .25s }
+.is-settled .logo-slot { opacity:1 }
+.intro-kicker, .intro-paper-title, .intro-authors, .intro-project-links, .intro-footnote {
+  opacity:var(--reveal);
+  transform:translateY(calc((1 - var(--reveal)) * 26px));
+}
+.intro-kicker, .intro-footnote { font:10px monospace; letter-spacing:.22em; color:#fff4e8bf }
+.intro-kicker { margin-bottom:clamp(22px,5svh,74px) }
+@media (min-width:901px) and (min-height:800px) {
+  .intro-kicker { position:absolute; inset:calc(100% / 2 - 36svh) 0 auto }
+  .intro-content { padding-top:5svh }
+}
+.intro-footnote { position:absolute; inset:auto 0 26px; z-index:3; text-align:center; font-size:9px; letter-spacing:.18em }
+.intro-paper-title {
+  display:block;
+  font-size:clamp(22px,2.4vw,38px);
+  font-weight:520;
+  letter-spacing:-.045em;
+  line-height:1.08;
+  margin-top:clamp(16px,2.7svh,24px);
+  text-wrap:balance;
+}
+.intro-authors { margin-top:clamp(24px,4.6svh,46px); color:#fff4e8ed }
+.intro-author-list { display:grid; gap:7px }
+.intro-authors p { display:flex; flex-wrap:wrap; justify-content:center; gap:5px clamp(12px,1.7vw,26px); font-size:clamp(13px,1.15vw,16px); line-height:1.16; font-weight:520 }
+.intro-author-row > * { white-space:nowrap }
+.intro-author-row a:hover { text-decoration:underline }
+.intro-author-row > :not(:last-child)::after { content:","; color:#fff4e885 }
+.intro-authors sup { margin-left:3px; font:8px monospace }
+.intro-authors .intro-affiliations { color:#fff4e8d9; font:12px monospace; gap:5px 16px; margin-top:11px }
+.intro-affiliations sup { margin:0 3px 0 0 }
+.intro-project-links { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:clamp(20px,3.2svh,36px) }
+.project-link {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:9px clamp(12px,1.15vw,18px);
+  border-radius:99px;
+  border:1px solid #ffffff52;
+  background:#ffffff0a;
+  font-size:clamp(13px,1vw,16px);
+  font-weight:520;
+  transition:background .2s,border-color .2s;
+}
+.project-link:hover { background:#ffffff25; border-color:#fffb }
+.project-link .icon { display:grid; place-items:center; width:22px; font-size:18px }
+.project-link img { width:20px; height:20px; object-fit:contain }
+.icon--arxiv img, .project-link:nth-child(2) img { filter:brightness(0) invert(1) }
+.intro-screen :focus-visible { outline:2px solid white; outline-offset:4px }
+
+@media (max-width:900px), (max-height:760px) {
+  .intro-screen { --word-size:clamp(56px,8vw,100px); padding-inline:20px }
+  .intro-kicker { margin-bottom:20px }
+  .intro-paper-title { font-size:clamp(20px,2.7vw,26px); margin-top:14px }
+  .intro-authors { margin-top:22px }
+  .intro-authors p { font-size:12px; gap:5px 12px }
+  .intro-authors .intro-affiliations { font-size:10px }
+  .intro-project-links { margin-top:22px }
+  .project-link { min-height:39px; font-size:13px; padding:7px 12px }
+}
+@media (max-width:620px) {
+  .intro-scroll { height:320svh }
+  .intro-screen { --word-size:clamp(48px,14.5vw,78px); padding:70px 16px 44px }
+  .hero-topbar { padding:14px 16px }
+  .intro-start-logo { font-size:18px }
+  .intro-author-list { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px }
+  .intro-authors .intro-author-row { display:contents; font-size:11px }
+  .intro-author-row:not(:last-child) > :last-child::after { content:","; color:#fff4e885 }
+  .intro-authors .intro-affiliations { font-size:9px; gap:5px 8px }
+  .intro-authors sup { font-size:7px; margin-left:1px }
+  .intro-paper-title { font-size:clamp(18px,5.3vw,26px) }
+  .intro-project-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:410px; margin-inline:auto }
+  .project-link { gap:5px; min-height:38px; font-size:12px; padding:6px 3px }
+  .project-link .icon, .project-link img { width:17px; height:17px }
+  .intro-footnote { bottom:14px; font-size:8px }
+}
+.intro-scroll.still { height:auto }
+.still .intro-screen { height:auto; min-height:100svh; position:relative }
+@media (prefers-reduced-motion:reduce) {
+  .intro-screen * { animation:none; transition:none }
+}

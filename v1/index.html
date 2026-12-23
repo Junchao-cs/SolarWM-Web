@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-release-version="1.0">
+  <head>
+    <meta charset="utf-8">
+    <!-- Opt in before the browser checks the incoming page for a transition. -->
+    <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SolarWM 1.0 — Open Data and Scalable Training for Long-Horizon Video World Models">
+    <meta property="og:image" content="assets/images/solar_teaser-cover.png">
+    <meta name="theme-color" content="#fdfcf9">
+    <link rel="preload" as="image" href="assets/videos/intro/tile-06.jpg">
+    <link rel="preload" as="image" href="assets/videos/intro/tile-07.jpg">
+    <link rel="preload" as="image" href="assets/videos/intro/tile-10.jpg">
+    <link rel="preload" as="image" href="assets/videos/intro/tile-11.jpg">
+    <title>
+      SolarWM 1.0 — Open Data and Scalable Training for Long-Horizon Video World Models
+    </title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/solar-icon-64.png">
+    <link rel="apple-touch-icon" href="assets/icons/solar-icon-180.png">
+    <link rel="stylesheet" href="../shared/release.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=141">
+    <link rel="stylesheet" href="story.css?v=46">
+    <link rel="stylesheet" href="hero.css?v=16">
+    <link rel="stylesheet" href="../shared/versions.css?v=8">
+  </head>
+  <body>
+    <div class="intro-scroll" id="hero-scroll">
+      <section class="intro-screen" id="cover" aria-label="SolarWM introduction">
+        <header class="hero-topbar">
+          <a class="hero-brand" href="#cover" aria-label="Solar, back to top"><img class="hero-brand-logo" src="assets/icons/solar-logo-on-dark.png" alt="" width="720" height="137"></a>
+          <div class="versions" role="group" aria-label="Model version">
+            <a href="../index.html" data-release aria-label="Switch to SolarWM Lite">Lite</a>
+            <span aria-current="page" aria-label="SolarWM 1.0">1.0</span>
+          </div>
+        </header>
+        <div class="intro-video-plane intro-video-wall" id="intro-video-wall" aria-hidden="true">
+          <div class="intro-video-grid" id="intro-video-grid"></div>
+        </div>
+        <div class="logo-mask-layer" id="logo-mask-layer" aria-hidden="true">
+          <p class="logo-mask-text" id="logo-mask-text">Sola<span id="logo-mask-focus">r</span>WM</p>
+        </div>
+        <div class="intro-content" id="intro-content" inert>
+          <p class="intro-kicker">SolarWM / WORLD MODELING</p>
+          <h1 class="intro-title">
+            <span class="logo-slot" id="logo-slot">SolarWM</span>
+            <span class="intro-paper-title">Open Data and Scalable Training for Long-Horizon Video World Models</span>
+          </h1>
+          <div class="intro-authors" aria-label="Authors and affiliations">
+            <div class="intro-author-list">
+              <p class="intro-author-row">
+                <a href="https://junchao-cs.github.io/" target="_blank" rel="noopener noreferrer">Junchao Huang<sup>1,2</sup></a><a href="https://enderfga.cn/" target="_blank" rel="noopener noreferrer">Guian Fang<sup>3</sup></a><a href="http://thesouthfrog.com/about.me/" target="_blank" rel="noopener noreferrer">Shengju Qian<sup>4</sup></a><a href="https://refkxh.github.io/" target="_blank" rel="noopener noreferrer">Xianghao Kong<sup>5</sup></a><a href="https://alicezrzhao.github.io/" target="_blank" rel="noopener noreferrer">Zhuoran Zhao<sup>5,6</sup></a>
+              </p>
+              <p class="intro-author-row">
+                <a href="https://aaron-weihuang.com/" target="_blank" rel="noopener noreferrer">Wei Huang<sup>7</sup></a><a href="https://hit-perfect.github.io/" target="_blank" rel="noopener noreferrer">Yihua Du<sup>6</sup></a><span class="intro-author-static">Zixin Zhang<sup>6</sup></span><a href="https://justincui03.github.io/" target="_blank" rel="noopener noreferrer">Justin Cui<sup>8</sup></a><a href="https://ycgu.site/" target="_blank" rel="noopener noreferrer">Yuchao Gu<sup>7</sup></a><a href="https://yukangchen.com/" target="_blank" rel="noopener noreferrer">Yukang Chen<sup>7</sup></a><a href="https://joyhuyy1412.github.io/" target="_blank" rel="noopener noreferrer">Xinting Hu</a>
+              </p>
+              <p class="intro-author-row">
+                <a href="https://www.microsoft.com/en-us/research/people/tianyuhe/" target="_blank" rel="noopener noreferrer">Tianyu He<sup>9</sup></a><a href="https://shishaoshuai.com/" target="_blank" rel="noopener noreferrer">Shaoshuai Shi</a><a href="https://zhuotaotian.github.io/" target="_blank" rel="noopener noreferrer">Zhuotao Tian<sup>2</sup></a><span class="intro-author-static">Xin Wang</span><a href="https://sites.google.com/view/showlab" target="_blank" rel="noopener noreferrer">Mike Zheng Shou<sup>3</sup></a><a href="https://llijiang.github.io/" target="_blank" rel="noopener noreferrer">Li Jiang<sup>1,2</sup></a>
+              </p>
+            </div>
+            <p class="intro-affiliations"><span><sup>1</sup>CUHK-SZ</span><span><sup>2</sup>SLAI</span><span><sup>3</sup>NUS</span><span><sup>4</sup>CUHK</span><span><sup>5</sup>HKUST</span><span><sup>6</sup>HKUST-GZ</span><span><sup>7</sup>NVIDIA</span><span><sup>8</sup>UCLA</span><span><sup>9</sup>MSRA</span></p>
+          </div>
+          <div class="project-links intro-project-links">
+            <a class="project-link" href="https://arxiv.org/pdf/2609.02886" target="_blank" rel="noopener noreferrer">
+              <span class="icon icon--arxiv"><img src="assets/icons/arxiv.svg" alt=""></span>
+              <span>Paper</span>
+            </a>
+            <a class="project-link" href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer">
+              <span class="icon"><img src="assets/icons/github.svg" alt=""></span>
+              <span>Code</span>
+            </a>
+            <a class="project-link" href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer">
+              <span class="icon icon--huggingface"><img src="assets/icons/huggingface.svg" alt=""></span>
+              <span>Checkpoint</span>
+            </a>
+            <a class="project-link" href="https://huggingface.co/datasets/junchaoh-cs/SolarWM-Data" target="_blank" rel="noopener noreferrer" aria-label="SolarWM dataset on Hugging Face">
+              <span class="icon icon--huggingface"><img src="assets/icons/huggingface.svg" alt=""></span>
+              <span>Dataset</span>
+            </a>
+            <a class="project-link" href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer" aria-label="SolarWM dataset on ModelScope">
+              <span class="icon icon--modelscope"><img src="assets/icons/modelscope.svg" alt=""></span>
+              <span>Dataset</span>
+            </a>
+            <a class="project-link project-link--access" href="https://docs.google.com/forms/d/e/1FAIpQLSfS-SLOiSRVDWwZ2kPl9ywN27aB6QplN0jpdKaBu-gG8aNsvQ/viewform" target="_blank" rel="noopener noreferrer">
+              <span class="icon icon--access" aria-hidden="true">↗</span>
+              <span>Dataset Access Form</span>
+            </a>
+          </div>
+        </div>
+        <p class="intro-footnote">OPEN INFRASTRUCTURE · 2026</p>
+        <div class="intro-hint" id="intro-hint" aria-hidden="true">
+          <div class="intro-start-cue">
+            <div class="intro-start-logo"><strong>SolarWM</strong></div>
+            <span class="intro-start-prompt">SCROLL TO EXPLORE</span>
+            <i></i>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="site-shell">
+      <main>
+        <section id="overview" class="wrap" aria-labelledby="overview-title">
+          <h2 id="overview-title">SolarWM&nbsp;<em>1.0</em> turns a single image into a world you can explore.</h2>
+          <div class="film-player" id="film-player" role="region" aria-label="SolarWM film player">
+            <div class="film-panel" id="film-panel-0" role="tabpanel" aria-labelledby="film-choice-0">
+              <video controls muted playsinline preload="none" poster="assets/images/solarwm-overview-poster.jpg" aria-label="SolarWM project film"
+                data-src="assets/solarwm-overview.mp4">
+                Your browser does not support video.
+              </video>
+            </div>
+            <div class="film-panel" id="film-panel-1" hidden role="tabpanel" aria-labelledby="film-choice-1">
+              <video controls muted playsinline preload="none" data-poster="assets/images/solar_teaser-cover.png?v=1" aria-label="SolarWM overview video"
+                data-local="assets/demo.mp4?v=f434755" data-bytes="109322934"
+                data-src="https://media.githubusercontent.com/media/Junchao-cs/SolarWM-Web/main/assets/demo.mp4?v=f434755">
+                Your browser does not support video.
+              </video>
+            </div>
+            <div class="film-panel" id="film-panel-2" hidden role="tabpanel" aria-labelledby="film-choice-2">
+              <video controls muted playsinline preload="none" poster="assets/images/film-previews/comparison.jpg" aria-label="SolarWM-H3-4Steps-AR and LingBot V2 comparison video"
+                data-local="assets/demo-compare.MP4?v=c3cfced" data-bytes="413346082"
+                data-src="https://media.githubusercontent.com/media/Junchao-cs/SolarWM-Web/main/assets/demo-compare.MP4?v=c3cfced">
+                Your browser does not support video.
+              </video>
+            </div>
+            <div class="film-panel" id="film-panel-3" hidden role="tabpanel" aria-labelledby="film-choice-3">
+              <video controls muted playsinline preload="none" poster="assets/images/film-previews/interactive.jpg" aria-label="SolarWM-H3-4Steps-AR zero-shot real-time interactive game video"
+                data-local="assets/demo1.mp4?v=f51d69d" data-bytes="266784839"
+                data-src="https://media.githubusercontent.com/media/Junchao-cs/SolarWM-Web/main/assets/demo1.mp4?v=f51d69d">
+                Your browser does not support video.
+              </video>
+            </div>
+            <div class="film-selector demo-thumbnail-strip" role="tablist" aria-label="Choose a demonstration" aria-orientation="horizontal">
+              <button class="demo-thumbnail" type="button" role="tab" id="film-choice-0" data-film-index="0" aria-controls="film-panel-0" aria-selected="true" aria-label="Project film" title="Project film" tabindex="0"><img src="assets/images/solarwm-overview-poster.jpg" width="160" height="90" alt=""><span>Project film</span></button>
+              <button class="demo-thumbnail" type="button" role="tab" id="film-choice-1" data-film-index="1" aria-controls="film-panel-1" aria-selected="false" aria-label="Overview" title="Overview" tabindex="-1"><img src="assets/images/film-previews/overview.jpg" width="160" height="90" alt=""><span>Overview</span></button>
+              <button class="demo-thumbnail" type="button" role="tab" id="film-choice-2" data-film-index="2" aria-controls="film-panel-2" aria-selected="false" aria-label="Side-by-side comparison" title="Side-by-side comparison" tabindex="-1"><img src="assets/images/film-previews/comparison.jpg" width="160" height="90" alt=""><span>Side-by-side comparison</span></button>
+              <button class="demo-thumbnail" type="button" role="tab" id="film-choice-3" data-film-index="3" aria-controls="film-panel-3" aria-selected="false" aria-label="Interactive game" title="Interactive game" tabindex="-1"><img src="assets/images/film-previews/interactive.jpg" width="160" height="90" alt=""><span>Interactive game</span></button>
+            </div>
+          </div>
+          <div class="lead" id="vision">
+            <p>From five seconds to an hour.</p>
+            <p>We trained SolarWM on five-second clips. From one image, it can generate up to an hour of video along a camera path you choose.</p>
+          </div>
+        </section>
+
+        <nav class="links" aria-label="SolarWM 1.0">
+          <div class="versions" role="group" aria-label="Model version">
+            <a href="../index.html#capabilities" data-release aria-label="Switch to SolarWM Lite">Lite</a>
+            <span aria-current="page" aria-label="SolarWM 1.0">1.0</span>
+          </div>
+          <a href="#overview">Overview</a>
+          <a href="#demos">Demos</a>
+          <a href="#technical">Research</a>
+        </nav>
+
+        <section id="demos" class="wrap" aria-label="SolarWM demos">
+          <article>
+            <header>
+              <h2>Explore generated worlds</h2>
+              <p>Watch four models follow camera movements through different scenes. Choose a thumbnail to loop a scene.</p>
+            </header>
+            <div class="model-selector" role="group" aria-label="Select a model for the demo gallery">
+              <button class="model-option is-active" type="button" data-demo-model="wan-5b" aria-pressed="true">Wan 5B</button>
+              <button class="model-option" type="button" data-demo-model="wan-14b" aria-pressed="false">Wan 14B</button>
+              <button class="model-option" type="button" data-demo-model="ltx-2.5" aria-pressed="false">LTX 2.5</button>
+              <button class="model-option" type="button" data-demo-model="minimax-h3" aria-pressed="false">MiniMax-H3</button>
+            </div>
+
+            <div class="demo-browser" id="demo-browser" role="region" aria-label="Explore generated worlds">
+              <div class="demo-choices" id="demo-thumbnail-strip" role="tablist" aria-label="Choose a generated scene"></div>
+              <div class="demo-comparison" id="demo-scene-panel" role="tabpanel" tabindex="0">
+                <div class="demo-output">
+                  <div class="demo-output-frame" id="demo-output-frame">
+                    <video id="demo-active-video" muted playsinline preload="none" controls aria-label="Selected SolarWM generation"></video>
+                    <div class="demo-playback-controls" hidden>
+                      <button type="button" id="demo-play-toggle" aria-label="Play video">▶</button>
+                      <input type="range" id="demo-seek" min="0" max="1000" value="0" step="1" aria-label="Video progress">
+                      <span id="demo-time" aria-hidden="true">0:00</span>
+                      <button type="button" id="demo-fullscreen" aria-label="View fullscreen">⛶</button>
+                    </div>
+                    <p class="demo-playback-status" id="demo-playback-status" role="status" hidden></p>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="scene-scroll" aria-controls="demo-thumbnail-strip" hidden>Scroll for more</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="research wrap" id="technical" aria-labelledby="technical-title">
+          <div class="prose" id="realtime">
+            <h2 id="technical-title"><em>Hour-long</em> inference.</h2>
+            <p>As you move the camera, SolarWM uses the preceding frames to generate what comes into view. The distilled Wan&nbsp;5B model needs just four sampling steps per video segment.</p>
+          </div>
+          <figure id="long-horizon">
+            <!-- Figure 2 (page 6), classroom row. Frames 0, 5000, 19993, 28484 and 48175 of the one-hour rollout (16 fps): 0:00, 5:12, 20:49, 29:40 and 50:11. -->
+            <div class="hour-frames" role="group" aria-label="Five samples from one hour. Select a frame to expand it.">
+              <button type="button" aria-current="true" class="current">
+                <img src="assets/images/research/classroom-start.jpg" loading="lazy" width="864" height="480" alt="The classroom at the start, with rows of desks facing the whiteboard">
+              </button>
+              <button type="button" aria-current="false">
+                <img src="assets/images/research/classroom-windows.jpg" loading="lazy" width="864" height="480" alt="Window blinds and ceiling lights at minute 5">
+              </button>
+              <button type="button" aria-current="false">
+                <img src="assets/images/research/classroom-desks.jpg" loading="lazy" width="864" height="480" alt="Desks and chairs beside the whiteboard at minute 21">
+              </button>
+              <button type="button" aria-current="false">
+                <img src="assets/images/research/classroom-plants.jpg" loading="lazy" width="864" height="480" alt="Blue chairs and potted plants by the windows at minute 30">
+              </button>
+              <button type="button" aria-current="false">
+                <img src="assets/images/research/classroom-end.jpg" loading="lazy" width="864" height="480" alt="The whole classroom again at minute 50">
+              </button>
+            </div>
+            <figcaption>With a single prompt, Wan&nbsp;5B followed a preset path through the classroom for <a href="assets/SolarWM-paper.pdf#page=6" target="_blank" rel="noopener">one uninterrupted hour</a>.</figcaption>
+          </figure>
+        </section>
+
+        <section id="data-engine" class="research wrap" aria-labelledby="data-title">
+          <div class="prose">
+            <h2 id="data-title">1.43 million clips. <em>Fully open.</em></h2>
+            <p>We paired clips from ten sources with camera poses, captions and quality scores. Our open pipeline lets you build a new training set without reprocessing 25.85&nbsp;TB of video.</p>
+          </div>
+          <!-- Table 4. The three quality tiers partition the released corpus. -->
+          <figure class="comparison data-mix">
+            <figcaption>Training data by quality</figcaption>
+            <output id="clip-total" aria-live="polite">876,593 of 1,425,694 clips selected</output>
+            <div class="quality-tiers" role="group" aria-label="Include quality tiers">
+              <label><input type="checkbox" checked value="404795">Extra high<span>404,795</span></label>
+              <label><input type="checkbox" checked value="471798">High<span>471,798</span></label>
+              <label><input type="checkbox" value="549101">Rejected<span>549,101</span></label>
+            </div>
+            <p>We trained on the top two tiers. All three are available for you to build your own mix.</p>
+          </figure>
+          <nav class="dataset-links" id="dataset" aria-label="Explore the SolarWM dataset">
+            <a href="https://huggingface.co/datasets/junchaoh-cs/SolarWM-Data" target="_blank" rel="noopener noreferrer">
+              <img src="assets/icons/huggingface.svg" alt="" width="22" height="22">Hugging Face
+            </a>
+            <a href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer">
+              <img src="assets/icons/modelscope.svg" alt="" width="22" height="16">ModelScope
+            </a>
+          </nav>
+        </section>
+
+        <section id="model-family" class="insight wrap" aria-labelledby="model-title">
+          <div class="prose" id="training-recipe">
+            <h2 id="model-title">One framework, <em>four models.</em></h2>
+            <p>We use the same three stages to train Wan&nbsp;2.2&nbsp;5B, Wan&nbsp;2.2&nbsp;14B, LTX&nbsp;2.5 and MiniMax-H3. Each model keeps its own training objective.</p>
+          </div>
+          <ol class="training-stages" aria-label="Shared training process">
+            <li>
+              <svg viewBox="0 0 300 156" aria-hidden="true">
+                <defs>
+                  <g id="mountains" stroke-linejoin="round">
+                    <circle cx="68" cy="15" r="6" fill="#c39757" stroke="none"/>
+                    <path d="M0 41 17 28 25 33 43 11 62 35 75 25 96 43" />
+                    <path d="m33 23 7 1 4-5 7 4M0 45Q26 32 48 43T96 39M0 51Q21 42 44 49T96 47" opacity=".65"/>
+                  </g>
+                  <g id="camera-pose">
+                    <path d="M0 0 -19 -24 -10 -32 19 -24 10 -16Z" fill="var(--paper)"/>
+                    <path d="M0 0 19 -24M-19 -24 10 -16M-10 -32 0 0"/>
+                    <circle r="3" fill="currentColor"/>
+                  </g>
+                </defs>
+                <use href="#mountains" transform="translate(86 0) scale(1.33)"/>
+                <path d="M51 100 112 51M150 132V63M249 100 188 51" stroke-dasharray="2 5" stroke="#beb8ac"/>
+                <path class="camera-route" d="M20 79 Q150 185 280 79"/>
+                <path class="camera-trace" d="M20 79 Q150 185 280 79" pathLength="1"/>
+                <use class="pose" href="#camera-pose" transform="translate(51 101) rotate(47)"/>
+                <use class="pose" href="#camera-pose" transform="translate(150 132)"/>
+                <use class="pose" href="#camera-pose" transform="translate(249 101) rotate(-47)"/>
+              </svg>
+              <div>
+                <h3>Camera control</h3>
+                <p>The model sees a full clip and learns how camera motion changes the view.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 300 156" aria-hidden="true">
+                <defs>
+                  <g id="history-frame">
+                    <rect width="110" height="74" rx="4" fill="var(--paper)"/>
+                    <use href="#mountains" x="7" y="6"/>
+                  </g>
+                </defs>
+                <g transform="translate(19 58) skewY(-16)">
+                  <use class="history" href="#history-frame"/>
+                  <use class="history" href="#history-frame" x="38" y="10.9"/>
+                  <use class="history" href="#history-frame" x="76" y="21.8"/>
+                  <use class="history" href="#history-frame" x="114" y="32.7"/>
+                  <use class="history" href="#history-frame" x="152" y="43.6"/>
+                </g>
+              </svg>
+              <div>
+                <h3>Causal prediction</h3>
+                <p>The model learns to predict the next segment using only past frames.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 300 156" aria-hidden="true">
+                <defs>
+                  <pattern id="grain" width="19" height="17" patternUnits="userSpaceOnUse" stroke="none" fill="#74737a">
+                    <circle cx="2" cy="3" r="1"/><circle cx="9" cy="5" r="1.4"/><circle cx="16" cy="2" r=".8"/>
+                    <circle cx="6" cy="12" r=".9"/><circle cx="12" cy="15" r="1"/><circle cx="17" cy="9" r="1.2"/>
+                    <circle cx="1" cy="15" r=".7"/><circle cx="4" cy="7" r=".65"/><circle cx="13" cy="8" r=".6"/>
+                  </pattern>
+                  <g id="sample">
+                    <rect width="104" height="70" rx="4" fill="var(--paper)"/>
+                    <use href="#mountains" x="4" y="6"/>
+                  </g>
+                </defs>
+                <g class="sample" transform="translate(22 12)">
+                  <use href="#sample"/>
+                  <rect class="noise" width="104" height="70" rx="4" fill="url(#grain)" stroke="none"/>
+                </g>
+                <g class="sample" transform="translate(73 33)">
+                  <use href="#sample"/>
+                  <rect class="noise" width="104" height="70" rx="4" fill="url(#grain)" stroke="none" opacity=".65"/>
+                </g>
+                <g class="sample" transform="translate(124 54)">
+                  <use href="#sample"/>
+                  <rect class="noise" width="104" height="70" rx="4" fill="url(#grain)" stroke="none" opacity=".3"/>
+                </g>
+                <g class="sample" transform="translate(175 75)">
+                  <use href="#sample"/>
+                  <rect class="noise" width="104" height="70" rx="4" fill="url(#grain)" stroke="none" opacity="0"/>
+                </g>
+              </svg>
+              <div>
+                <h3>Few-step distillation</h3>
+                <p>The model trains on its own outputs to generate video in fewer steps.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="outro" id="build" aria-labelledby="build-title">
+          <video loop muted playsinline preload="none" aria-hidden="true" poster="assets/videos/hero/hero-4-glacier-observatory.jpg" src="assets/videos/hero/hero-4-glacier-observatory.mp4"></video>
+          <div class="outro-copy">
+            <h2 id="build-title">SolarWM <em>1.0</em></h2>
+            <p>Open data, model weights and training code.</p>
+            <a class="outro-link" href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer">Build with SolarWM</a>
+          </div>
+        </section>
+      </main>
+
+      <details id="citation" class="wrap">
+        <summary>Cite SolarWM</summary>
+        <div class="citation-bib">
+          <button type="button" class="citation-copy" aria-label="Copy SolarWM BibTeX">Copy</button>
+          <pre tabindex="0" aria-label="SolarWM BibTeX"><code>@misc{huang2026solarwmopendatascalable,
+  title = {SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models},
+  author = {Junchao Huang and Guian Fang and Shengju Qian and
+            Xianghao Kong and Zhuoran Zhao and Wei Huang and
+            Yihua Du and Zixin Zhang and Justin Cui and Yuchao Gu and
+            Yukang Chen and Xinting Hu and Tianyu He and Shaoshuai Shi and
+            Zhuotao Tian and Xin Wang and Mike Zheng Shou and Li Jiang},
+  year = {2026},
+  eprint = {2609.02886},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2609.02886}
+}</code></pre>
+          <span class="citation-status" role="status"></span>
+        </div>
+      </details>
+
+      <!-- Preserve the previous engineering blog anchor. -->
+      <div id="research"></div>
+      <section id="blog" class="wrap" aria-labelledby="blog-title">
+        <h2 id="blog-title">Engineering blog</h2>
+        <div class="posts">
+          <a class="post" href="https://solarx-team.github.io/SolarWM-H3-Memory/" target="_blank" rel="noopener noreferrer">
+            <span class="memory-preview">
+              <video muted loop playsinline preload="none" width="864" height="504"
+                poster="assets/images/blogs/gallery-comparison.jpg" src="assets/images/blogs/gallery-comparison.mp4"
+                aria-label="The same gallery walk with memory on the left and without memory on the right."></video>
+              <span class="memory-labels" aria-hidden="true"><span>With memory</span><span>Without memory</span></span>
+              <span class="memory-visit" aria-hidden="true">Revisit</span>
+            </span>
+            <div>
+              <h3>How SolarWM remembers a scene</h3>
+              <time datetime="2026-11">November 2026</time>
+            </div>
+          </a>
+          <a class="post" href="https://solarx-team.github.io/SolarWM-H3-Realtime/" target="_blank" rel="noopener noreferrer">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/blogs/solarwm-h3-speedup.png">
+              <img src="assets/images/blogs/solarwm-h3-speedup.gif" width="800" height="392" loading="lazy" decoding="async" alt="Bar chart showing how each of four optimizations increases DiT throughput.">
+            </picture>
+            <div>
+              <h3>Making H3 run in real time</h3>
+              <time datetime="2026-10">October 2026</time>
+            </div>
+          </a>
+          <a class="post" href="https://solarx-team.github.io/H3-Streaming-VAE-Decoder/" target="_blank" rel="noopener noreferrer">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/blogs/h3-streaming-vae.png">
+              <img src="assets/images/blogs/h3-streaming-vae.gif" width="800" height="301" loading="lazy" decoding="async" alt="Streaming produces frames as each latent arrives, while the original decoder waits for the full window.">
+            </picture>
+            <div>
+              <h3>A streaming VAE decoder for H3</h3>
+              <time datetime="2026-10">October 2026</time>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer id="footer">
+        <div class="wrap footer-grid">
+          <a class="brand" href="#hero-scroll" aria-label="SolarWM 1.0 home">
+            <img src="assets/icons/solar-logo-on-light.png" alt="" width="720" height="137">
+          </a>
+          <nav aria-labelledby="footer-archive">
+            <h2 id="footer-archive">SolarWM Lite</h2>
+            <a data-release href="../index.html">Overview</a>
+            <a data-release href="../index.html#overview">Project film</a>
+            <a data-release href="../index.html#capabilities">Examples</a>
+            <a data-release href="../index.html#research">Research</a>
+          </nav>
+          <nav aria-labelledby="footer-resources">
+            <h2 id="footer-resources">Open source</h2>
+            <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer">Model weights</a>
+            <a href="https://huggingface.co/datasets/junchaoh-cs/SolarWM-Data" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>
+            <a href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer">ModelScope dataset</a>
+          </nav>
+          <nav aria-labelledby="footer-team">
+            <h2 id="footer-team">SolarX Team</h2>
+            <a href="#blog">Engineering blog</a>
+            <a href="mailto:junchaoh.cs@gmail.com">Contact us</a>
+          </nav>
+          <div class="footer-icons" role="group" aria-label="Project links">
+            <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer" title="Code on GitHub">
+              <img src="assets/icons/github.svg" alt="Code on GitHub" width="19" height="19">
+            </a>
+            <a href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer" title="Models on Hugging Face">
+              <img src="assets/icons/huggingface.svg" alt="Models on Hugging Face" width="21" height="21">
+            </a>
+            <a href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer" title="Dataset on ModelScope">
+              <img src="assets/icons/modelscope.svg" alt="Dataset on ModelScope" width="23" height="15">
+            </a>
+            <a href="mailto:junchaoh.cs@gmail.com" title="Email the team" aria-label="Email the team">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7L20.5 6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <img class="footer-landscape" src="assets/images/footer-dawn.jpg" alt="" width="2172" height="724" loading="lazy">
+      </footer>
+    </div>
+    <script src="../shared/versions.js?v=9"></script>
+    <script src="../shared/release.js?v=4"></script>
+    <script src="hero.js?v=20"></script>
+    <script src="assets/demo-manifest.js?v=4"></script>
+    <script src="script.js?v=152"></script>
+    <script src="research.js?v=5"></script>
+  </body>
+</html>

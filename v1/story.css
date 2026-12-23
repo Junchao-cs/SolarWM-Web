@@ -1,0 +1,181 @@
+#technical + #data-engine { margin-top:clamp(64px,6.5vw,105px) }
+#technical a {
+  white-space:nowrap;
+  text-decoration:underline;
+  text-decoration-color:#b4a793;
+  text-underline-offset:4px;
+}
+#technical a:hover { color:var(--gold) }
+
+#long-horizon { max-width:1160px; margin:clamp(32px,3.4vw,54px) auto 0 }
+.hour-frames {
+  display:flex;
+  gap:clamp(3px,.45vw,7px);
+  height:clamp(180px,19vw,255px);
+  overflow:hidden;
+  border-radius:clamp(9px,1vw,16px);
+}
+.hour-frames button {
+  flex:1 1 0;
+  min-width:0;
+  position:relative;
+  overflow:hidden;
+  background:#ede9e1;
+  transition:flex-grow .95s cubic-bezier(.65,0,.2,1);
+}
+/* With five frames, 4.4 keeps the open frame as wide as the 139% image. */
+.hour-frames button.current { flex-grow:4.4 }
+#site-shell .hour-frames button:focus-visible { outline:2px solid white; outline-offset:-5px }
+/* Keep the photographed area at a fixed scale as each aperture opens. */
+.hour-frames img {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  height:139%;
+  width:auto;
+  max-width:none;
+}
+.hour-frames button::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#152017;
+  opacity:.22;
+  transition:opacity .7s;
+}
+.hour-frames :is(.current,button:hover,button:focus-visible)::after { opacity:0 }
+#long-horizon figcaption { text-wrap:balance }
+
+.data-mix output {
+  display:block;
+  text-align:right;
+  font:400 15px/1.6 var(--body);
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.quality-tiers {
+  display:grid;
+  grid-template-columns:404795fr 471798fr 549101fr;
+  clear:both;
+  gap:4px;
+  margin-top:19px;
+  border-top:1px solid var(--line);
+  padding-top:24px;
+}
+.quality-tiers label {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  column-gap:9px;
+  row-gap:6px;
+  font:400 15px/1.4 var(--body);
+  cursor:pointer;
+}
+.quality-tiers label::before {
+  content:"";
+  grid-column:1/-1;
+  background:#dcdad3;
+  height:9px;
+  margin-bottom:12px;
+  border-radius:2px;
+  transition:background .2s;
+}
+.quality-tiers label:has(:checked)::before { background:#a57b3d }
+.quality-tiers label:nth-child(2):has(:checked)::before { background:#c49e63 }
+.quality-tiers label:last-child:has(:checked)::before { background:#73552a }
+.quality-tiers input {
+  appearance:none;
+  margin:0; width:16px; height:16px; cursor:pointer;
+  border-radius:50%;
+  border:1px solid #aaa59b;
+  background:var(--paper);
+}
+.quality-tiers input:checked {
+  border-color:transparent;
+  background:#906d39 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l2.6 2.7L12 5.4' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+.quality-tiers span {
+  grid-column:1/-1;
+  color:var(--muted);
+  font:400 clamp(24px,2.25vw,34px)/1.18 var(--sans);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.035em;
+}
+.quality-tiers label:has(:checked) span { color:#212126 }
+.data-mix p, #long-horizon figcaption { margin-top:20px; font:400 14px/1.5 var(--body); color:var(--muted) }
+.dataset-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 28px; margin-top:30px }
+.dataset-links a { display:flex; gap:8px; align-items:center; font:500 15px/1.5 var(--body); padding-block:8px; border-bottom:1px solid var(--line) }
+.dataset-links a:hover { border-color:var(--gold) }
+
+#model-family { padding-top:clamp(96px,6.5vw,105px); scroll-margin-top:-96px }
+.training-stages {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:1160px;
+  padding:0;
+  margin:clamp(36px,4vw,64px) auto 0;
+  list-style:none;
+}
+.training-stages svg {
+  display:block;
+  width:78%;
+  max-width:300px;
+  margin:0 auto clamp(21px,2vw,32px);
+  fill:none;
+  color:#69696f;
+  stroke:currentColor;
+  stroke-width:1.45;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.camera-route { stroke:var(--line) }
+.camera-trace { stroke:#aa8046; stroke-width:2 }
+.training-stages :is(.pose,.history,.sample):last-child { color:var(--gold) }
+.training-stages .history:first-child { color:#aba9a3 }
+.training-stages h3 { font:400 clamp(20px,1.68vw,26px)/1.2 var(--sans); letter-spacing:-.035em }
+.training-stages p {
+  max-width:min(36ch,90%);
+  margin:10px auto 0;
+  font:400 clamp(14px,1.08vw,16px)/1.55 var(--body);
+  color:var(--muted);
+}
+@media (max-width:800px) {
+  .training-stages { grid-template-columns:1fr; max-width:510px; gap:30px; text-align:left }
+  .training-stages li { display:grid; grid-template-columns:36% 1fr; align-items:center; gap:5% }
+  .training-stages svg { width:100%; margin:0; stroke-width:2.1 }
+  .training-stages p { max-width:none; margin-top:6px; line-height:1.45 }
+  .hour-frames { height:clamp(154px,32vw,200px) }
+  .hour-frames button.current { flex-grow:3.8 }
+}
+#blog { margin-top:clamp(44px,5vw,80px) }
+@media (max-width:960px) {
+  #technical, #data-engine { scroll-margin-top:-16px }
+  #model-family { padding-top:84px }
+}
+@media (max-width:760px) {
+  .data-mix output { text-align:left; margin-top:6px; font-size:14px }
+  .quality-tiers { padding-top:16px; margin-top:12px }
+  .quality-tiers label { font-size:13px; column-gap:5px }
+  .quality-tiers input { width:14px; height:14px }
+  .quality-tiers span { font-size:clamp(19px,5.3vw,24px) }
+  .quality-tiers label::before { margin-bottom:6px; height:7px }
+}
+@media (max-width:560px) {
+  #data-title em { display:block }
+  #site-shell .prose h2 { font-size:clamp(36px,11vw,44px) }
+  .quality-tiers label { font-size:12px }
+  .dataset-links { gap:18px; margin-top:22px }
+  .dataset-links a { font-size:14px }
+}
+@media (max-width:370px) {
+  .quality-tiers label { font-size:11px; column-gap:3px }
+  .quality-tiers span { font-size:17px }
+  .quality-tiers input { width:12px; height:12px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .quality-tiers label::before, .hour-frames button, .hour-frames button::after { transition:none }
+}
+@media (forced-colors:active) {
+  .quality-tiers input { appearance:auto }
+}

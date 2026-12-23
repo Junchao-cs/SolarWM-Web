@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-release-version="lite">
+  <head>
+    <meta charset="utf-8">
+    <!-- Opt in before the browser checks the incoming page for a transition. -->
+    <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SolarWM Lite — Less Is More for Interactive World Models">
+    <meta property="og:title" content="SolarWM Lite — Less Is More for Interactive World Models">
+    <meta property="og:image" content="lite/assets/film.jpg?v=46c6a2eb">
+    <meta name="theme-color" content="#fdfcf9">
+    <link rel="preload" as="image" href="lite/assets/hero/harbor.jpg">
+    <title>
+      SolarWM Lite — Less Is More for Interactive World Models
+    </title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/solar-icon-64.png">
+    <link rel="apple-touch-icon" href="assets/icons/solar-icon-180.png">
+    <link rel="stylesheet" href="shared/release.css?v=5">
+    <link rel="stylesheet" href="lite/styles.css?v=50">
+    <link rel="stylesheet" href="hero.css?v=15">
+    <link rel="stylesheet" href="shared/versions.css?v=8">
+  </head>
+  <body>
+    <!-- Keep the hand lettering inline so the release also works from file://. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lite-pale-gold" x1="0" y1="5" x2="0" y2="102" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#edc77e"/>
+          <stop offset=".5" stop-color="#fae7bd"/>
+          <stop offset="1" stop-color="#fff0d0"/>
+        </linearGradient>
+        <linearGradient id="lite-paper-gold" x1="0" y1="5" x2="0" y2="102" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#b67424"/>
+          <stop offset=".46" stop-color="#dca244"/>
+          <stop offset="1" stop-color="#bd7929"/>
+        </linearGradient>
+        <linearGradient id="lite-fold" x1="0" y1="38" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#714312" stop-opacity="0"/>
+          <stop offset=".54" stop-color="#714312" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#714312" stop-opacity="0"/>
+        </linearGradient>
+        <symbol id="lite-script" viewBox="0 0 224 108" fill="none" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 79 C34 63 76 15 62 8 C47 -1 9 73 23 90 C38 109 67 68 83 38"/>
+          <g transform="translate(-6 0)">
+            <path id="lite-join" d="M89 38 C79 58 70 79 73 89 C77 102 92 95 105 77 C117 60 131 35 144 10"/>
+            <use href="#lite-join" stroke="url(#lite-fold)"/>
+            <path d="M144 10 C129 41 110 79 116 90 C122 102 137 95 149 80 Q155 72 159 65"/>
+            <path d="M115 40 Q139 36 164 37" stroke-width="11"/>
+            <circle cx="98.5" cy="15" r="8.25" fill="currentColor" stroke="none"/>
+            <path d="M149 80 C174 71 209 56 202 40 C196 27 166 43 158 70 C147 106 192 102 221 69"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="hero-scroll" id="hero-scroll">
+      <section class="hero" id="cover" aria-labelledby="hero-title">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <video class="hero-fallback" id="hero-fallback" muted playsinline preload="none" poster="lite/assets/hero/harbor.jpg" aria-hidden="true"></video>
+        <header class="hero-topbar">
+          <a class="hero-brand" href="#cover" aria-label="Solar, back to top"><img class="hero-brand-logo" src="assets/icons/solar-logo-on-dark.png" alt="" width="720" height="137"></a>
+          <div class="versions" role="group" aria-label="Model version">
+            <span aria-current="page" aria-label="SolarWM Lite">Lite</span>
+            <a href="v1/index.html" data-release aria-label="Switch to SolarWM 1.0">1.0</a>
+          </div>
+          <nav class="hero-topnav" aria-label="Project resources">
+            <a title="Paper" href="https://arxiv.org/pdf/2609.02886" target="_blank" rel="noopener noreferrer"><img class="hero-topnav-icon hero-topnav-icon--arxiv" src="assets/icons/arxiv.svg" alt="" width="34" height="15"><span>Paper</span></a>
+            <a title="Code" href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer"><img class="hero-topnav-icon hero-topnav-icon--mono" src="assets/icons/github.svg" alt="" width="16" height="16"><span>Code</span></a>
+            <a title="Checkpoint (Hugging Face)" href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer"><img class="hero-topnav-icon" src="assets/icons/huggingface.svg" alt="" width="18" height="18"><span>Checkpoint</span></a>
+            <a title="Dataset (Hugging Face)" href="https://huggingface.co/datasets/junchaoh-cs/SolarWM-Data" target="_blank" rel="noopener noreferrer" aria-label="SolarWM dataset on Hugging Face"><img class="hero-topnav-icon" src="assets/icons/huggingface.svg" alt="" width="18" height="18"><span>Dataset</span></a>
+            <a title="Dataset (ModelScope)" href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer" aria-label="SolarWM dataset on ModelScope"><img class="hero-topnav-icon" src="assets/icons/modelscope.svg" alt="" width="17" height="17"><span>Dataset</span></a>
+          </nav>
+        </header>
+        <div class="hero-launch">
+          <p class="hero-dateline"><time datetime="2026-12">December 2026</time></p>
+          <h1 class="hero-title" id="hero-title">Introducing <span>SolarWM <em class="lite-mark">Lite<svg aria-hidden="true" focusable="false"><use href="#lite-script" stroke="url(#lite-pale-gold)"/></svg></em></span></h1>
+          <p class="hero-lede">Explore a world in real time, <br>change it with words, and revisit familiar places.</p>
+          <div class="hero-actions">
+            <a class="hero-action hero-action--primary" href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer">Get the code</a>
+            <a class="hero-action" href="https://arxiv.org/pdf/2609.02886" target="_blank" rel="noopener noreferrer">Read the paper</a>
+          </div>
+        </div>
+        <div class="hero-reveal" inert>
+          <h2>SolarWM <em class="lite-mark">Lite<svg aria-hidden="true" focusable="false"><use href="#lite-script" stroke="url(#lite-pale-gold)"/></svg></em></h2>
+          <p>Less Is More for Interactive World Models</p>
+          <div class="hero-actions">
+            <a class="hero-action" href="#film">Watch the film</a>
+          </div>
+        </div>
+        <div class="hero-cursor" aria-hidden="true"><span><b class="hero-cursor-name">Ceramic seaside town</b><em>Click for next world</em></span></div>
+        <div class="hero-scenes" hidden>
+          <i data-hero-scene data-src="lite/assets/hero/harbor.mp4" data-poster="lite/assets/hero/harbor.jpg" data-title="Ceramic seaside town"></i>
+          <i data-hero-scene data-src="lite/assets/hero/canyon.mp4" data-poster="lite/assets/hero/canyon.jpg" data-title="Canyon rider"></i>
+        </div>
+      </section>
+    </div>
+    <div id="site-shell">
+      <main>
+        <section id="overview" class="wrap" aria-labelledby="overview-title">
+          <h2 id="overview-title">SolarWM&nbsp;<em class="lite-mark">Lite<svg aria-hidden="true" focusable="false"><use href="#lite-script" stroke="url(#lite-paper-gold)" color="#c3842b"/></svg></em> lets you shape a world as you explore it.</h2>
+          <video id="film" controls playsinline muted preload="none" width="1920" height="1080"
+            aria-label="SolarWM Lite project film" poster="lite/assets/film.jpg?v=46c6a2eb"
+            src="lite/assets/film.mp4?v=86d93b12"></video>
+          <div class="lead" id="introduction">
+            <p><span>SolarWM&nbsp;<em class="lite-mark">Lite<svg aria-hidden="true" focusable="false"><use href="#lite-script" stroke="url(#lite-paper-gold)" color="#c3842b"/></svg></em></span> is a <span>real-time</span> world model.</p>
+            <p>You steer with the keyboard and change the scene with words. <span>When you turn back, the model remembers places you’ve already seen.</span></p>
+          </div>
+        </section>
+
+        <nav class="links" aria-label="SolarWM Lite">
+          <div class="versions" role="group" aria-label="Model version">
+            <span aria-current="page" aria-label="SolarWM Lite">Lite</span>
+            <a href="v1/index.html#demos" data-release aria-label="Switch to SolarWM 1.0">1.0</a>
+          </div>
+          <a href="#overview">Overview</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#research">Research</a>
+        </nav>
+
+        <section id="capabilities" class="examples wrap" aria-label="Capabilities">
+          <article>
+            <header>
+              <h2>Revisit a place</h2>
+              <p>Walk from A to B, wander off to C, then come back. SolarWM Lite retrieves earlier views that overlap with the camera’s position, so B looks the same twenty seconds later.</p>
+            </header>
+            <div class="gallery gallery--places" data-gallery="lite/assets/revisit/">
+              <div class="place-tools">
+                <div class="place-mode" role="group" aria-label="Scene view">
+                  <button type="button" aria-controls="revisit" aria-pressed="true">Video</button>
+                  <button type="button" aria-controls="revisit-compare" aria-pressed="false">Compare</button>
+                </div>
+                <button type="button" class="compare-flicker" aria-controls="revisit-compare" aria-pressed="false" hidden>Flicker</button>
+              </div>
+              <div class="choices choices--places" role="group" aria-label="Choose a place">
+                <button aria-pressed="true" aria-controls="revisit revisit-compare" data-clip="karst" data-caption="The low sun and the outline of each limestone peak match the first visit.">
+                  <img src="lite/assets/revisit/thumbs/karst.jpg" alt="Karst river at sunrise" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="revisit revisit-compare" data-clip="harbor" data-caption="The boats, the white houses and the headland come back in place.">
+                  <img src="lite/assets/revisit/thumbs/harbor.jpg" alt="Ceramic seaside town" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="revisit revisit-compare" data-clip="carousel" data-caption="The carousel horses and the green building behind them return unchanged.">
+                  <img src="lite/assets/revisit/thumbs/carousel.jpg" alt="Closed seaside fairground" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="revisit revisit-compare" data-clip="canyon" data-caption="The rider, the ostrich and the rock ledge reappear as they were.">
+                  <img src="lite/assets/revisit/thumbs/canyon.jpg" alt="Ostrich rider in an ochre canyon" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="revisit revisit-compare" data-clip="saltlake" data-caption="The edge of the salt crust and the snow on the far peaks line up again.">
+                  <img src="lite/assets/revisit/thumbs/saltlake.jpg" alt="Andean salt lake" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="revisit revisit-compare" data-clip="glasshouse" data-caption="This path steps sideways first. The glass house and the tree return in place.">
+                  <img src="lite/assets/revisit/thumbs/glasshouse.jpg" alt="Glass house on a lake" loading="lazy">
+                </button>
+              </div>
+              <video id="revisit" aria-label="Karst river at sunrise" muted playsinline controls loop preload="none"
+                poster="lite/assets/revisit/karst.jpg" src="lite/assets/revisit/karst.mp4"></video>
+              <div class="compare-stage" id="revisit-compare" style="--pos:50%" hidden>
+                <img class="compare-revisit" src="lite/assets/revisit/karst-revisit.jpg" alt="Revisit to B at 29.0 seconds" loading="lazy" draggable="false">
+                <img class="compare-first" src="lite/assets/revisit/karst-first.jpg" alt="First visit to B at 8.5 seconds" loading="lazy" draggable="false">
+                <span class="compare-tag compare-tag--first">First visit · 8.5 s</span>
+                <span class="compare-tag compare-tag--revisit">Revisit · 29.0 s</span>
+                <span class="compare-line" aria-hidden="true"></span>
+                <input type="range" min="0" max="100" value="50" step="1" aria-label="Wipe between the first visit and the revisit">
+              </div>
+              <p class="caption" aria-live="polite">The low sun and the outline of each limestone peak match the first visit.</p>
+            </div>
+          </article>
+          <article>
+            <header>
+              <h2>Direct the next event</h2>
+              <p>Describe a change while you explore. A book’s pages can become a phoenix, or a shadow can come to life. You choose when it happens.</p>
+            </header>
+            <div class="gallery" data-gallery="lite/assets/clips/">
+              <div class="choices" role="group" aria-label="Choose a scene">
+                <button aria-pressed="true" aria-controls="events" data-clip="events" data-caption="The pages of a book fold into a glowing phoenix.">
+                  <img src="lite/assets/clips/thumbs/events.jpg" alt="Phoenix of light" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="dragon" data-caption="A column of water rises beside the boat and takes the shape of a dragon.">
+                  <img src="lite/assets/clips/thumbs/dragon.jpg" alt="Water dragon" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="whale" data-caption="A luminous whale rises from the sea and swims across the sky.">
+                  <img src="lite/assets/clips/thumbs/whale.jpg" alt="Sky whale" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="shadow" data-caption="A hand shadow turns into a fox and runs along the wall.">
+                  <img src="lite/assets/clips/thumbs/shadow.jpg" alt="Shadow fox" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="bicycle" data-caption="A copper bicycle grows out of the paving, and you ride it across the plaza.">
+                  <img src="lite/assets/clips/thumbs/bicycle.jpg" alt="Copper bicycle" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="staff" data-caption="A wooden staff tipped with green crystal grows from an open palm.">
+                  <img src="lite/assets/clips/thumbs/staff.jpg" alt="Crystal staff" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="robot" data-caption="A runner touches a railing and turns into a robot as the floor breaks into blocks.">
+                  <img src="lite/assets/clips/thumbs/robot.jpg" alt="Metal runner" loading="lazy">
+                </button>
+                <button aria-pressed="false" aria-controls="events" data-clip="snow" data-caption="Snow begins to fall over a village square and slowly whitens the stones.">
+                  <img src="lite/assets/clips/thumbs/snow.jpg" alt="First snow" loading="lazy">
+                </button>
+              </div>
+              <video id="events" aria-label="Phoenix of light" muted playsinline controls loop preload="none"
+                poster="lite/assets/clips/events.jpg" src="lite/assets/clips/events.mp4"></video>
+              <p id="scene-caption" class="caption" aria-live="polite">The pages of a book fold into a glowing phoenix.</p>
+            </div>
+          </article>
+          <article id="realtime">
+            <header>
+              <h2>Steer in real time</h2>
+              <p>SolarWM Lite responds to your inputs in real time, generating 40.9 frames per second in Standard mode and 32.6 with Memory enabled.</p>
+            </header>
+            <figure>
+              <video aria-label="Keyboard navigation at 3× speed. End-to-end generation rates in frames per second are 4.92 for the baseline, 40.9 for Standard and 32.6 for Memory." muted playsinline controls loop preload="none"
+                poster="lite/assets/clips/live.jpg?v=22aff928" src="lite/assets/clips/live.mp4?v=a8328ba6"
+                data-portrait-poster="lite/assets/clips/live-mobile.jpg?v=e4706871" data-portrait-src="lite/assets/clips/live-mobile.mp4?v=6c421d11"></video>
+            </figure>
+          </article>
+        </section>
+
+        <section id="research" class="research wrap" aria-labelledby="research-title">
+          <div class="prose">
+            <h2 id="research-title">Less is <em>more.</em></h2>
+            <p>We selected 67,000 clips with clear motion, matching sound and reliable camera paths. With less than 5% of the original data and one-fifth of the training steps, SolarWM Lite reduced Fréchet Video Distance by 23%.</p>
+          </div>
+          <figure class="comparison">
+            <figcaption>Bidirectional camera training</figcaption>
+            <div class="legend"><span>SolarWM 1.0</span><span>SolarWM Lite</span></div>
+            <dl>
+              <div><dt>Training clips</dt><dd><span><b>SolarWM 1.0</b>1.43M</span><span style="--ratio:4.69%"><b>SolarWM Lite</b>67K</span></dd></div>
+              <div><dt>Training steps</dt><dd><span><b>SolarWM 1.0</b>20,000</span><span style="--ratio:20%"><b>SolarWM Lite</b>4,000</span></dd></div>
+              <div><dt>FVD</dt><dd><span><b>SolarWM 1.0</b>214.87</span><span style="--ratio:76.58%"><b>SolarWM Lite</b>164.55</span></dd></div>
+            </dl>
+            <p>We measured FVD on the same 128 held-out samples. Lower is better.</p>
+          </figure>
+        </section>
+
+        <section class="insight wrap" id="method" aria-labelledby="insight-title">
+          <div class="prose">
+            <h2 id="insight-title"><em>One adapter</em> for each new skill.</h2>
+            <p>We distill the base model once. To add event control or scene memory, we train a small adapter on the frozen Stage 1 model and plug it into the four-step model.</p>
+          </div>
+          <figure class="method-figure" aria-label="Shared model training and two independent LoRA adapters">
+            <div class="method-map">
+              <svg class="method-lines" aria-hidden="true" fill="none">
+                <path class="rail"/><path class="rail-progress" pathLength="1"/>
+                <path class="fork event-path" pathLength="1"/><path class="fork memory-path" pathLength="1"/>
+                <path class="join event-path" pathLength="1"/><path class="join memory-path" pathLength="1"/>
+              </svg>
+              <ol class="training-rail" aria-label="Shared base training">
+                <li><small>Backbone</small>MiniMax-H3<span>33B · frozen</span></li>
+                <li><small>Stage 0.5</small>Camera control<span>Bidirectional</span></li>
+                <li><small>Stage 1</small>Teacher forcing<span>Causal model</span></li>
+                <li><small>Stage 2</small>Distillation<span>DMD · base only</span></li>
+                <li><small>Inference</small>Four-step model<span>Fixed student</span></li>
+              </ol>
+              <div class="lane event-path">
+                <div class="lane-description">
+                  <h3>Event control</h3>
+                  <span>Here the prompt takes effect at X₃. Earlier chunks stay unchanged.</span>
+                </div>
+                <div class="attention" role="img" aria-label="Event attention. E reads C and E. Only X3 and X4 see E in this example."></div>
+                <div class="sequence">
+                  <video muted playsinline preload="none" aria-label="Pages lift from an open book and form a glowing phoenix"
+                    poster="lite/assets/method/events.jpg" src="lite/assets/method/events.mp4"></video>
+                  <div class="sequence-veil" aria-hidden="true"></div>
+                  <div class="sequence-labels cue" title="Example prompt">“Turn the pages into a phoenix.”</div>
+                </div>
+                <div class="plugin"><span>+</span> Event LoRA</div>
+              </div>
+              <div class="lane memory-path">
+                <div class="lane-description">
+                  <h3>Scene memory</h3>
+                  <span>The model looks beyond recent history to find earlier views that overlap the current one.</span>
+                </div>
+                <div class="attention" role="img" aria-label="Memory attention. Memory reads conditions, memory and past history. The current chunk also reads memory."></div>
+                <div class="sequence">
+                  <video muted playsinline preload="none" aria-label="The camera turns away from a portrait and returns to the same painting"
+                    poster="lite/assets/method/memory.jpg" src="lite/assets/method/memory.mp4"></video>
+                  <div class="sequence-veil" aria-hidden="true"></div>
+                  <div class="sequence-labels"><span>First visit</span><span>Turn away</span><span>Return</span></div>
+                </div>
+                <div class="plugin"><span>+</span> Memory LoRA</div>
+              </div>
+            </div>
+            <figcaption>
+              <details class="mask-guide">
+                <summary>How to read the attention maps</summary>
+                <div>Each row shows which columns a token can read. Gray cells are visible, blank cells are masked, and color marks the adapter’s connections. C represents shared conditions, E the event prompt, M retrieved views, H recent history and X a video chunk.</div>
+                <div>In the event example, the prompt first becomes visible at X₃. In the memory example, Xₖ can read retrieved views, but those views cannot read Xₖ or any future frames.</div>
+              </details>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="outro" aria-labelledby="outro-title" id="explore">
+          <video loop muted playsinline preload="none" aria-hidden="true" poster="lite/assets/aurora.jpg?v=3" src="lite/assets/aurora.mp4?v=3"></video>
+          <div class="outro-copy">
+            <h2 id="outro-title">SolarWM <em class="lite-mark">Lite<svg aria-hidden="true" focusable="false"><use href="#lite-script" stroke="url(#lite-pale-gold)"/></svg></em></h2>
+            <p>Type it. Remember it. Play it live.</p>
+            <a class="outro-link" href="#capabilities">Explore examples</a>
+          </div>
+        </section>
+      </main>
+
+      <details id="citation" class="wrap">
+        <summary>Cite SolarWM</summary>
+        <!-- Replace the original paper's BibTeX and remove this note when the SolarWM Lite entry is ready. -->
+        <p class="citation-note">This entry cites the original SolarWM 1.0 paper.</p>
+        <div class="citation-bib">
+          <button type="button" class="citation-copy" aria-label="Copy SolarWM 1.0 BibTeX">Copy</button>
+          <pre tabindex="0" aria-label="SolarWM 1.0 BibTeX"><code>@misc{huang2026solarwmopendatascalable,
+  title = {SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models},
+  author = {Junchao Huang and Guian Fang and Shengju Qian and
+            Xianghao Kong and Zhuoran Zhao and Wei Huang and
+            Yihua Du and Zixin Zhang and Justin Cui and Yuchao Gu and
+            Yukang Chen and Xinting Hu and Tianyu He and Shaoshuai Shi and
+            Zhuotao Tian and Xin Wang and Mike Zheng Shou and Li Jiang},
+  year = {2026},
+  eprint = {2609.02886},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2609.02886}
+}</code></pre>
+          <span class="citation-status" role="status"></span>
+        </div>
+      </details>
+
+      <section id="blog" class="wrap" aria-labelledby="blog-title">
+        <h2 id="blog-title">Engineering blog</h2>
+        <div class="posts">
+          <a class="post" href="https://solarx-team.github.io/SolarWM-H3-Memory/" target="_blank" rel="noopener noreferrer">
+            <span class="memory-preview">
+              <video muted loop playsinline preload="none" width="864" height="504"
+                poster="lite/assets/blogs/gallery-comparison.jpg" src="lite/assets/blogs/gallery-comparison.mp4"
+                aria-label="The same gallery walk with memory on the left and without memory on the right."></video>
+              <span class="memory-labels" aria-hidden="true"><span>With memory</span><span>Without memory</span></span>
+              <span class="memory-visit" aria-hidden="true">Revisit</span>
+            </span>
+            <div>
+              <h3>How SolarWM remembers a scene</h3>
+              <time datetime="2026-11">November 2026</time>
+            </div>
+          </a>
+          <a class="post" href="https://solarx-team.github.io/SolarWM-H3-Realtime/" target="_blank" rel="noopener noreferrer">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="lite/assets/blogs/solarwm-h3-speedup.png">
+              <img src="lite/assets/blogs/solarwm-h3-speedup.gif" width="800" height="392" loading="lazy" decoding="async" alt="Bar chart showing how each of four optimizations increases DiT throughput.">
+            </picture>
+            <div>
+              <h3>Making H3 run in real time</h3>
+              <time datetime="2026-10">October 2026</time>
+            </div>
+          </a>
+          <a class="post" href="https://solarx-team.github.io/H3-Streaming-VAE-Decoder/" target="_blank" rel="noopener noreferrer">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="lite/assets/blogs/h3-streaming-vae.png">
+              <img src="lite/assets/blogs/h3-streaming-vae.gif" width="800" height="301" loading="lazy" decoding="async" alt="Streaming produces frames as each latent arrives, while the original decoder waits for the full window.">
+            </picture>
+            <div>
+              <h3>A streaming VAE decoder for H3</h3>
+              <time datetime="2026-10">October 2026</time>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer id="footer">
+        <div class="wrap footer-grid">
+          <a class="brand" href="#hero-scroll" aria-label="SolarWM Lite home">
+            <img src="lite/assets/solar-logo-on-light.png" alt="" width="720" height="137">
+          </a>
+          <nav aria-labelledby="footer-archive">
+            <h2 id="footer-archive">SolarWM 1.0</h2>
+            <a data-release href="v1/index.html">Overview</a>
+            <a data-release href="v1/index.html#overview">Project film</a>
+            <a data-release href="v1/index.html#demos">Demo gallery</a>
+            <a href="https://arxiv.org/pdf/2609.02886" target="_blank" rel="noopener noreferrer">Research paper</a>
+          </nav>
+          <nav aria-labelledby="footer-resources">
+            <h2 id="footer-resources">Open source</h2>
+            <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer">Model weights</a>
+            <a href="https://huggingface.co/datasets/junchaoh-cs/SolarWM-Data" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>
+            <a href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer">ModelScope dataset</a>
+          </nav>
+          <nav aria-labelledby="footer-team">
+            <h2 id="footer-team">SolarX Team</h2>
+            <a href="#blog">Engineering blog</a>
+            <a href="mailto:junchaoh.cs@gmail.com">Contact us</a>
+          </nav>
+          <div class="footer-icons" role="group" aria-label="Project links">
+            <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener noreferrer" title="Code on GitHub">
+              <img src="assets/icons/github.svg" alt="Code on GitHub" width="19" height="19">
+            </a>
+            <a href="https://huggingface.co/collections/junchaoh-cs/solarwm" target="_blank" rel="noopener noreferrer" title="Models on Hugging Face">
+              <img src="assets/icons/huggingface.svg" alt="Models on Hugging Face" width="21" height="21">
+            </a>
+            <a href="https://modelscope.cn/datasets/junchao2003/SolarWM-Data" target="_blank" rel="noopener noreferrer" title="Dataset on ModelScope">
+              <img src="assets/icons/modelscope.svg" alt="Dataset on ModelScope" width="23" height="15">
+            </a>
+            <a href="mailto:junchaoh.cs@gmail.com" title="Email the team" aria-label="Email the team">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7L20.5 6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <img class="footer-landscape" src="lite/assets/footer-dawn.jpg" alt="" width="2172" height="724" loading="lazy">
+      </footer>
+    </div>
+    <script src="shared/versions.js?v=9"></script>
+    <script src="shared/release.js?v=4"></script>
+    <script src="hero.js?v=23"></script>
+    <script src="lite/player.js?v=19"></script>
+    <script src="lite/method.js?v=5"></script>
+  </body>
+</html>

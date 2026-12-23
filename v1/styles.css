@@ -1,0 +1,117 @@
+/* Solar editorial palette. Local fonts include their OFL licenses. */
+@font-face {
+  font-family:"Gilda Display";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("assets/fonts/gilda-display-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family:"DM Sans";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Roobert";
+  font-display:swap;
+  src:url("assets/fonts/roobert-regular.otf") format("opentype");
+}
+
+/* Film rail and model gallery */
+.demo-thumbnail-strip {
+  display:flex;
+  position:relative;
+  gap:clamp(10px,1.2vw,20px);
+  padding:5px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.demo-thumbnail-strip::-webkit-scrollbar { display:none }
+.demo-thumbnail { flex:none; opacity:.62; transition:opacity .18s; align-self:flex-start }
+.demo-thumbnail img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:clamp(5px,.6vw,10px) }
+.demo-thumbnail:hover, .demo-thumbnail:focus-visible, .demo-thumbnail[aria-selected=true] { opacity:1 }
+.demo-thumbnail[aria-selected=true] img { box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--gold) }
+.film-selector { margin:clamp(14px,1.6vw,26px) -5px 0 }
+.film-selector button { flex:1 0 118px; font:400 clamp(13px,1.1vw,16px)/1.35 var(--body) }
+.film-selector span { display:block; margin-top:12px; text-wrap:balance }
+.model-selector {
+  display:flex;
+  gap:clamp(16px,3.3vw,54px);
+  border-bottom:1px solid var(--line);
+  margin:0 0 clamp(20px,2vw,34px);
+}
+.model-option { padding-bottom:14px; font:400 clamp(16px,1.42vw,22px)/1.3 var(--sans); letter-spacing:-.02em; color:var(--muted) }
+.model-option:hover, .model-option[aria-pressed=true] { color:#212126 }
+.model-option[aria-pressed=true] { box-shadow:0 2px var(--gold) }
+/* Match the SolarWM Lite gallery while keeping each model's native video ratio. */
+.demo-browser { display:grid; grid-template-columns:23% minmax(0,1fr); column-gap:2.2%; align-items:start }
+.demo-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,.8vw,13px); grid-row:1 / span 2 }
+.demo-choices.is-scrollable {
+  grid-row:1;
+  align-self:stretch;
+  align-content:start;
+  grid-auto-rows:max-content;
+  contain:size;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#c8bfad transparent;
+}
+.demo-choices.is-scrollable .demo-choice:focus-visible { outline-offset:-3px }
+.demo-choice { position:relative; overflow:hidden; border-radius:clamp(6px,.75vw,11px); background:var(--paper) }
+.demo-choice img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; opacity:.45; transition:opacity .2s }
+.demo-choice:hover img { opacity:.78 }
+.demo-choice[aria-selected=true] img { opacity:1 }
+.demo-choice[data-duration]::after {
+  content:attr(data-duration);
+  position:absolute;
+  right:5px;
+  top:5px;
+  padding:2px 5px;
+  border-radius:4px;
+  background:rgb(15 15 18 / 65%);
+  color:white;
+  font:500 11px/1.2 var(--body);
+  font-variant-numeric:tabular-nums;
+}
+.demo-browser > .caption { grid-column:2 }
+.scene-scroll {
+  grid-area:2 / 1;
+  justify-self:center;
+  margin-top:9px;
+  min-height:36px;
+  font:500 14px/1.4 var(--body);
+  white-space:nowrap;
+  color:var(--gold);
+}
+.scene-scroll:hover { color:#29292e }
+.scene-scroll:disabled { visibility:hidden }
+.demo-output-frame { aspect-ratio:var(--demo-aspect,16/9); position:relative; isolation:isolate; border-radius:clamp(10px,1.05vw,18px); overflow:hidden; background:#eeeae2 }
+.demo-output-frame video { display:block; height:100%; width:100%; object-fit:contain; cursor:pointer }
+.demo-playback-controls { display:flex; align-items:center; gap:12px; position:absolute; inset:auto 0 0; padding:32px 14px 12px; color:#fff; background:linear-gradient(transparent,#0009); opacity:0; pointer-events:none; transition:opacity .2s ease }
+.demo-playback-controls[hidden] { display:none }
+.demo-output-frame:hover .demo-playback-controls,.demo-output-frame:focus-within .demo-playback-controls,.demo-output-frame.is-paused .demo-playback-controls { opacity:1; pointer-events:auto }
+.demo-playback-controls button { appearance:none; border:0; background:transparent; color:#fff; width:32px; height:32px; flex:none; padding:0; cursor:pointer; font:18px/1 Arial,sans-serif }
+.demo-playback-controls input { min-width:0; flex:1; accent-color:#e6c791; height:4px; cursor:pointer; margin:0 }
+.demo-playback-controls span { font:10px/1.4 "DM Sans",sans-serif; white-space:nowrap; font-variant-numeric:tabular-nums }
+.demo-playback-status { position:absolute; top:14px; left:14px; right:14px; margin:0; padding:10px 14px; border-radius:5px; background:#fdfcf9eb; color:#655b4a; font-size:12px; line-height:1.5; pointer-events:none }
+.demo-playback-status[hidden] { display:none }
+.demo-output-frame:fullscreen { border-radius:0; background:#000; width:100%; height:100%; aspect-ratio:auto }
+@media (max-width:600px) {
+  .model-selector { gap:0; justify-content:space-between }
+  .model-option { font-size:clamp(13px,3.65vw,16px); padding:8px 0 12px }
+  .demo-browser { grid-template-columns:max(90px,27%) minmax(0,1fr); gap:0 8px }
+  .demo-choices { grid-row:1; gap:5px }
+  .demo-choice img { min-height:24px }
+  .demo-choice[data-duration]::after { top:2px; right:2px; padding:1px 3px; font-size:9px }
+  .demo-browser > .caption { grid-column:1 / -1 }
+  .scene-scroll:not([hidden]) + .caption { grid-column:2 }
+  .scene-scroll { margin-top:4px; font-size:12px }
+  .demo-playback-controls { gap:4px; padding:22px 4px 4px }
+  .demo-playback-controls span { white-space:nowrap; font-size:9px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .demo-thumbnail, .demo-choice img, .demo-playback-controls { transition:none }
+}

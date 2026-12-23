@@ -1,0 +1,131 @@
+/* Keep the model name together on narrow screens. */
+.hero-title span { white-space:nowrap }
+.hero-title em { color:#fae7bd; font-style:normal }
+
+/* The two releases keep the same order on the cover and in the article. */
+.versions {
+  --inactive:#706f74;
+  --active:#26262b;
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  font:500 14px/1 "DM Sans",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+}
+.versions > span, .versions > a {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:40px;
+  min-height:36px;
+  padding:0;
+  color:var(--inactive);
+  border-radius:8px;
+}
+.versions > span, .versions > a:hover { color:var(--active) }
+.links .versions > span::after {
+  content:"";
+  position:absolute;
+  bottom:3px;
+  height:1.5px;
+  width:18px;
+  background:currentColor;
+  border-radius:2px;
+}
+/* On the cover the picker works like a toggle: a thumb slides under the release you choose. */
+.hero-topbar .versions {
+  --pad:3px;
+  --on:#232327;
+  --off:rgb(255 255 255 / 86%);
+  --inactive:var(--off);
+  --active:#fff;
+  position:relative;
+  display:inline-grid;
+  grid-template-columns:1fr 1fr;
+  margin-right:auto;
+  margin-left:clamp(12px,1.55vw,26px);
+  padding:var(--pad);
+  background:rgb(18 18 23 / 38%);
+  border:1px solid rgb(255 255 255 / 27%);
+  border-radius:999px;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  font-size:15px;
+}
+.hero-topbar .versions::before {
+  content:"";
+  position:absolute;
+  top:var(--pad);
+  bottom:var(--pad);
+  left:var(--pad);
+  right:50%;
+  border-radius:999px;
+  background:#f8f4ec;
+  box-shadow:0 1px 2px rgb(0 0 0 / 20%), 0 3px 10px rgb(0 0 0 / 16%);
+}
+:root[data-release-version="1.0"] .hero-topbar .versions:not(.is-switching)::before,
+:root[data-release-version="lite"] .hero-topbar .versions.is-switching::before { left:50%; right:var(--pad) }
+.hero-topbar .versions > * { z-index:1; min-width:52px; min-height:32px; border-radius:999px; color:var(--off); font-weight:500 }
+.hero-topbar .versions > span, .hero-topbar .versions.is-switching > a { color:var(--on); font-weight:600 }
+.hero-topbar .versions.is-switching > span { color:var(--off); font-weight:500 }
+.hero-topbar .versions:not(.is-switching) > a:hover { color:#fff }
+/* Like a hardware switch, the thumb gives a little toward the other side when you point at or press it. */
+@media (hover:hover) {
+  :root[data-release-version="lite"] .hero-topbar .versions:not(.is-switching):has(> a:hover)::before { right:calc(50% - 4px) }
+  :root[data-release-version="1.0"] .hero-topbar .versions:not(.is-switching):has(> a:hover)::before { left:calc(50% - 4px) }
+}
+:root[data-release-version="lite"] .hero-topbar .versions:not(.is-switching):has(> a:active)::before { right:calc(50% - 9px) }
+:root[data-release-version="1.0"] .hero-topbar .versions:not(.is-switching):has(> a:active)::before { left:calc(50% - 9px) }
+.links .versions::after {
+  content:"";
+  height:16px;
+  width:1px;
+  background:currentColor;
+  opacity:.26;
+}
+.links .versions { margin:0 7px }
+.links .versions::after { margin-left:8px }
+@media (max-width:860px) {
+  .hero-topnav a { padding-inline:7px }
+  .hero-topbar .versions { margin-left:10px }
+  .hero-topbar .versions > * { min-width:45px }
+}
+@media (max-width:760px) {
+  .hero-topnav a span { display:none }
+  .hero-topbar .hero-brand-logo { height:18px }
+  .versions { font-size:13px }
+  .versions > span, .versions > a { min-width:36px }
+  .links .versions { margin:0 3px }
+  .links .versions::after { margin-left:4px }
+}
+@media (max-width:440px) {
+  .hero-topbar { padding-inline:clamp(10px,calc(50vw - 176px),16px) }
+  .hero-topbar .hero-brand-logo { height:16px }
+  .hero-topnav a { padding-inline:5px }
+  .hero-topbar .versions { margin-left:8px; font-size:13px; --pad:2px }
+  .hero-topbar .versions > * { min-width:40px; min-height:28px }
+}
+@media (max-width:370px) {
+  .hero-topbar { padding-inline:10px }
+  .hero-topbar .hero-brand-logo { height:14px }
+  .hero-topbar .versions > * { min-width:35px }
+  .hero-title { font-size:12vw }
+  .hero-topnav a { padding-inline:3px }
+  .hero-topnav-icon { height:16px }
+  .hero-topnav-icon--arxiv { height:13px }
+  .versions > a, .versions > span { min-width:30px }
+  .links .versions { margin:0 1px; font-size:12px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-group(root) { animation-duration:260ms }
+  .versions > a { transition:color .18s, background-color .18s }
+  .hero-topbar .versions::before {
+    transition:left .34s cubic-bezier(.32,.72,0,1), right .34s cubic-bezier(.32,.72,0,1);
+  }
+  /* The leading edge moves first, so the thumb stretches slightly as it travels. */
+  :root[data-release-version="lite"] .hero-topbar .versions.is-switching::before { transition-delay:.05s, 0s }
+  :root[data-release-version="1.0"] .hero-topbar .versions.is-switching::before { transition-delay:0s, .05s }
+  .hero-topbar .versions > * { transition:color .24s ease, font-weight .24s ease }
+  .hero-topbar .versions.is-still::before, .hero-topbar .versions.is-still > * { transition:none }
+}
